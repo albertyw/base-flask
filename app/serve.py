@@ -65,16 +65,25 @@ if os.environ['ENV'] == 'production':  # pragma: no cover
 app.register_blueprint(handlers)
 
 
-file_cache: dict[str, str] = {}
+def read_template_file(filename: str) -> str:
+    filepath = Path(app.root_path) / str(app.template_folder) / filename
+    with open(filepath, 'r') as f:
+        return f.read()
+
+
+# Read at import so that gunicorn's preload_app shares one copy across workers
+file_cache = {
+    filename: read_template_file(filename)
+    for filename in [
+        'robots.txt',
+        'wellknown/security.txt',
+        'wellknown/humans.txt',
+    ]
+}
+
+
 def cached_send_file(filename: str) -> Response:
-    filedata = file_cache.get(filename)
-    if not filedata:
-        filepath = Path(app.root_path) / str(app.template_folder) / filename
-        with open(filepath, 'r') as f:
-            filedata = f.read()
-        file_cache[filename] = filedata
-    response = Response(filedata, mimetype='text/plain')
-    return response
+    return Response(file_cache[filename], mimetype='text/plain')
 
 
 @app.route("/robots.txt")

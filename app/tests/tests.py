@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import MagicMock, patch
 
 from dotenv import dotenv_values
 from varsnap import test
@@ -16,6 +17,12 @@ class PageCase(unittest.TestCase):
 
     def test_robots_load(self) -> None:
         self.page_test('/robots.txt', b'')
+
+    @patch('builtins.open', side_effect=AssertionError('read from disk'))
+    def test_text_files_served_from_memory(self, mock_open: MagicMock) -> None:
+        self.page_test('/robots.txt', b'')
+        self.page_test('/humans.txt', b'albertyw')
+        mock_open.assert_not_called()
 
     def test_security_load(self) -> None:
         self.page_test('/.well-known/security.txt', b'Contact')

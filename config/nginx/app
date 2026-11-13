@@ -43,7 +43,12 @@ server {
 
     location / {
         proxy_pass       http://127.0.0.1:$INTERNAL_PORT;
-        proxy_buffering  off;
+        # Responses stay buffered (nginx's default) so that a slow client cannot
+        # hold one of gunicorn's few sync workers for the length of a download.
+        # The read timeout outlasts gunicorn's 30s worker timeout, so gunicorn
+        # rather than nginx decides when a request has run too long.
+        proxy_connect_timeout 5s;
+        proxy_read_timeout    60s;
         # Cache-Control is left to the application: a blanket public cache here
         # would let an intermediary store and replay per-user responses.
     }

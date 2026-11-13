@@ -2,7 +2,9 @@ import os
 from pathlib import Path
 
 import dotenv
-from flask import Flask, Response, got_request_exception, render_template
+from flask import (
+    Flask, Response, got_request_exception, jsonify, render_template,
+)
 from flask_sitemap import Sitemap
 from syspath import get_current_path, git_root
 from varsnap import varsnap
@@ -106,7 +108,7 @@ def humans() -> Response:
 
 @app.route("/health")
 def health() -> Response:
-    return Response('{"status": "ok"}', mimetype='text/json')
+    return jsonify(status='ok')
 
 
 @app.errorhandler(404)

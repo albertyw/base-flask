@@ -31,7 +31,10 @@ class PageCase(unittest.TestCase):
         self.page_test('/humans.txt', b'albertyw')
 
     def test_health_load(self) -> None:
-        self.page_test('/health', b'ok')
+        response = self.app.get('/health')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, 'application/json')
+        self.assertEqual(response.get_json(), {'status': 'ok'})
 
     def test_sitemap_load(self) -> None:
         self.page_test('/sitemap.xml', b'')

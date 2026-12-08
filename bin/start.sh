@@ -9,7 +9,7 @@ IFS=$'\n\t'
 # Make compiled static files available
 rm -rf static/mount/*
 shopt -s extglob
-cp -r static/!(mount) static/mount
+cp -R static/!(mount) static/mount
 shopt -u extglob
 
 # gunicorn runs as www-data, but the log directory is a host bind mount whose

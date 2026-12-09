@@ -17,7 +17,6 @@ server {
 
     include snippets/ssl.conf;
     include snippets/headers.conf;
-    resolver 127.0.0.1 [::1];
 
     rewrite         ^ https://$HOSTNAME$request_uri;
 }
@@ -39,11 +38,15 @@ server {
     # their own still inherit the security headers.  A location that declares
     # any add_header must include this snippet again -- see headers.conf.
     include snippets/headers.conf;
-    resolver 127.0.0.1 [::1];
 
     location / {
         proxy_pass       http://127.0.0.1:$INTERNAL_PORT;
-        proxy_buffering  off;
+        # Responses stay buffered (nginx's default) so that a slow client cannot
+        # hold one of gunicorn's few sync workers for the length of a download.
+        # The read timeout outlasts gunicorn's 30s worker timeout, so gunicorn
+        # rather than nginx decides when a request has run too long.
+        proxy_connect_timeout 5s;
+        proxy_read_timeout    60s;
         # Cache-Control is left to the application: a blanket public cache here
         # would let an intermediary store and replay per-user responses.
     }
@@ -58,5 +61,12 @@ server {
         add_header       'Access-Control-Max-Age'        '1728000';
         add_header       'Cache-Control'                 'public';
         expires          24h;
+
+        # The built bundles keep the same names across deploys, so make
+        # browsers revalidate them rather than run a stale bundle for a day.
+        # Declaring no add_header here keeps the headers inherited from above.
+        location /static/gen/ {
+            expires      epoch;
+        }
     }
 }

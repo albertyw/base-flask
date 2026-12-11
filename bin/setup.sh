@@ -36,20 +36,12 @@ sudo cp "$HOME/$PROJECT_NAME/config/nginx/nginx.conf" "/etc/nginx/nginx.conf"
 sudo cp "$HOME/$PROJECT_NAME/config/nginx/gzip.conf" "/etc/nginx/snippets/gzip.conf"
 sudo cp "$HOME/$PROJECT_NAME/config/nginx/headers.conf" "/etc/nginx/snippets/headers.conf"
 sudo cp "$HOME/$PROJECT_NAME/config/nginx/ssl.conf" "/etc/nginx/snippets/ssl.conf"
+sudo cp "$HOME/$PROJECT_NAME/config/nginx/real_ip.conf" "/etc/nginx/conf.d/real_ip.conf"
 sudo mkdir -p "/var/log/nginx/$PROJECT_NAME/"
 sudo rm -rf /var/www/html
 
 # Secure nginx
 sudo mkdir -p /etc/nginx/ssl
-# Download to a temporary file and validate it before installing it: piping
-# straight into place leaves an empty or truncated dhparams file when the
-# fetch fails, which nginx then refuses to start with.
-DHPARAMS="$(mktemp)"
-curl --fail --silent --show-error --location \
-    https://ssl-config.mozilla.org/ffdhe2048.txt --output "$DHPARAMS"
-openssl dhparam -in "$DHPARAMS" -check -noout
-sudo install -m 0644 "$DHPARAMS" /etc/nginx/ssl/dhparams.pem
-rm "$DHPARAMS"
 # Copy server.key and server.pem to /etc/nginx/ssl.  The private/public key
 # pair can be generated from Cloudflare or letsencrypt.
 

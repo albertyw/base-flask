@@ -39,7 +39,7 @@ steps:
         from_secret: qlty_coverage_token
 
   - name: Test Bash
-    image: koalaman/shellcheck-alpine:v0.11.0
+    image: koalaman/shellcheck-alpine:v0.12.0
     commands:
       - ln -fs .env.development .env
       - shellcheck -x bin/*.sh

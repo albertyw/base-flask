@@ -69,6 +69,10 @@ export const config: Options.Testrunner & {
     'wdio:maxInstances': 5,
     //
     browserName: 'firefox',
+    // Without a version, wdio downloads "latest", which @puppeteer/browsers
+    // maps to Nightly; right after a Nightly version bump that build may not
+    // be published yet, failing session creation.
+    browserVersion: 'stable',
     'moz:firefoxOptions': {
       args: ['-headless'],
     },

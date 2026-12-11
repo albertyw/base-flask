@@ -16,7 +16,8 @@ steps:
       - coverage run -m unittest discover
       - coverage report -m
       - coverage lcov -o .coverage.lcov
-      - ~/.qlty/bin/qlty coverage publish .coverage.lcov --override-commit-sha "$DRONE_COMMIT_SHA" --override-branch "$DRONE_BRANCH" --override-build-id "$DRONE_BUILD_NUMBER"
+      - if [ -n "$DRONE_TAG" ]; then QLTY_REF="--override-git-tag=$DRONE_TAG"; else QLTY_REF="--override-branch=$DRONE_BRANCH"; fi
+      - ~/.qlty/bin/qlty coverage publish .coverage.lcov --override-commit-sha "$DRONE_COMMIT_SHA" "$$QLTY_REF" --override-build-id "$DRONE_BUILD_NUMBER"
     environment:
       QLTY_COVERAGE_TOKEN:
         from_secret: qlty_coverage_token
@@ -30,7 +31,8 @@ steps:
       - ln -fs .env.development .env
       - pnpm install
       - pnpm test
-      - ~/.qlty/bin/qlty coverage publish .coverage_js/clover.xml --override-commit-sha "$DRONE_COMMIT_SHA" --override-branch "$DRONE_BRANCH" --override-build-id "$DRONE_BUILD_NUMBER"
+      - if [ -n "$DRONE_TAG" ]; then QLTY_REF="--override-git-tag=$DRONE_TAG"; else QLTY_REF="--override-branch=$DRONE_BRANCH"; fi
+      - ~/.qlty/bin/qlty coverage publish .coverage_js/clover.xml --override-commit-sha "$DRONE_COMMIT_SHA" "$$QLTY_REF" --override-build-id "$DRONE_BUILD_NUMBER"
     environment:
       GIT_VERSION: ${DRONE_COMMIT}
       GIT_COMMIT: ${DRONE_COMMIT}

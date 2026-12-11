@@ -45,7 +45,7 @@ steps:
       - shellcheck -x bin/*.sh
 
   - name: Test Dockerfile
-    image: hadolint/hadolint:v2.15.1-alpine
+    image: hadolint/hadolint:v2.16.1-alpine
     commands:
       - hadolint Dockerfile --ignore=DL3008 --ignore=SC2046 --ignore=SC2006
 

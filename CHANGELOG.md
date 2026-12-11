@@ -1,6 +1,17 @@
 CHANGELOG
 =========
 
+3.23.8 (2026-12-10)
+-------------------
+
+- Various security hardening
+- Improve nginx proxying, caching, and TLS configuration
+- Add source maps and commit versions to rollbar
+- Serve the health check as JSON
+- Fix flaky wdio tests
+- Update dependencies
+
+
 3.23.7 (2026-10-30)
 -------------------
 

@@ -16,6 +16,14 @@ export const config: Options.Testrunner & {
       enabled: true,
       reportsDirectory: '.coverage_js',
     },
+    // Pre-bundle everything the specs import at startup.  Otherwise Vite
+    // discovers those deps lazily and reloads the page mid-spec, which can
+    // hang the runner until a script timeout.
+    viteConfig: {
+      optimizeDeps: {
+        entries: ['./static/js/test/*.ts'],
+      },
+    },
   }],
   //
   // ==================

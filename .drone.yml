@@ -39,13 +39,13 @@ steps:
         from_secret: qlty_coverage_token
 
   - name: Test Bash
-    image: koalaman/shellcheck-alpine:v0.11.0
+    image: koalaman/shellcheck-alpine:v0.12.0
     commands:
       - ln -fs .env.development .env
       - shellcheck -x bin/*.sh
 
   - name: Test Dockerfile
-    image: hadolint/hadolint:v2.15.1-alpine
+    image: hadolint/hadolint:v2.16.1-alpine
     commands:
       - hadolint Dockerfile --ignore=DL3008 --ignore=SC2046 --ignore=SC2006
 

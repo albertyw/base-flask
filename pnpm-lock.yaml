@@ -24,8 +24,8 @@ importers:
         specifier: ^8.0.0
         version: 8.0.0(csso@5.0.5)(esbuild@0.14.54)(webpack@5.113.0)
       dotenv-webpack:
-        specifier: ^9.0.0
-        version: 9.0.0(webpack@5.113.0)
+        specifier: ^10.0.0
+        version: 10.0.0(webpack@5.113.0)
       logfit:
         specifier: ^0.9.3
         version: 0.9.3
@@ -1856,18 +1856,15 @@ packages:
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
 
-  dotenv-defaults@5.0.2:
-    resolution: {integrity: sha512-y5z4NhblzwNk8XBIYVzjLcFkANK0rxbRDO6kGOfH9QrVYIGVEX52IqwSprKVsaLHM9pnNkCSxazZF/JPydDPvA==}
+  dotenv-defaults@7.0.0:
+    resolution: {integrity: sha512-hphZCSNOY8rpqgOiVaxcgRWVST3cRRqWihNkQB3kFG3vRlRahipNQIidnRlNTmhq8/T7x1VpUMRINpSZpK88hA==}
+    engines: {node: '>=20'}
 
-  dotenv-webpack@9.0.0:
-    resolution: {integrity: sha512-uUtvrfEt+wXXadiZ/VvBYmLmd7KffMhsdaJLZmTTGaixFBZqD2emBwLsWKP4mdJ7bj11gxEcmH6EBFAoWwHrqA==}
-    engines: {node: '>=18.18.0'}
+  dotenv-webpack@10.0.0:
+    resolution: {integrity: sha512-2EHgE+WRp/OOQvpnsEyr5kUyWN66RXf/r4FNTgCp4k3h94z1W/htymQHFpIlZlOZH7KvxH+7kdDiJ4NXsPAENg==}
+    engines: {node: '>=20'}
     peerDependencies:
-      webpack: ^4 || ^5
-
-  dotenv@14.3.2:
-    resolution: {integrity: sha512-vwEppIphpFdvaMCaHfCEv9IgwcxMljMw2TnAQBB4VWPvzXQLTb82jwmdOKzlEVUL3gNFT4l4TPKO+Bn+sqcrVQ==}
-    engines: {node: '>=12'}
+      webpack: ^5
 
   dotenv@17.4.2:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
@@ -5722,16 +5719,14 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
 
-  dotenv-defaults@5.0.2:
+  dotenv-defaults@7.0.0:
     dependencies:
-      dotenv: 14.3.2
+      dotenv: 18.0.10
 
-  dotenv-webpack@9.0.0(webpack@5.113.0):
+  dotenv-webpack@10.0.0(webpack@5.113.0):
     dependencies:
-      dotenv-defaults: 5.0.2
+      dotenv-defaults: 7.0.0
       webpack: 5.113.0(@swc/core@1.16.30)(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.14.54)(postcss@8.5.34)(svgo@4.1.0)(webpack-cli@7.3.3)
-
-  dotenv@14.3.2: {}
 
   dotenv@17.4.2:
     optional: true

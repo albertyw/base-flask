@@ -45,6 +45,7 @@ GATEWAY="$(docker network inspect "$NETWORK" \
 # Start container
 docker stop "$CONTAINER" || true
 docker container rm "$CONTAINER" || true
+mkdir -p static/mount
 docker run \
     --detach \
     --restart=always \

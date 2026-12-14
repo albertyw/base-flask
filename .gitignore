@@ -91,3 +91,6 @@ ENV/
 
 node_modules
 .coverage_js
+
+# Container-managed copy of static files (see bin/start.sh)
+/static/mount/

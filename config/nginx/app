@@ -15,7 +15,6 @@ server {
     http2           on;
     server_name     $HOSTNAME;
 
-    include snippets/ssl.conf;
     include snippets/headers.conf;
 
     rewrite         ^ https://$HOSTNAME$request_uri;
@@ -32,8 +31,6 @@ server {
     access_log      /var/log/nginx/$PROJECT_NAME/$PROJECT_NAME.access.log;
     error_log       /var/log/nginx/$PROJECT_NAME/$PROJECT_NAME.error.log;
 
-    include snippets/ssl.conf;
-    include snippets/gzip.conf;
     # Included at the server level so that locations which add no headers of
     # their own still inherit the security headers.  A location that declares
     # any add_header must include this snippet again -- see headers.conf.

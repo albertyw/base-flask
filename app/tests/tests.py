@@ -16,11 +16,11 @@ class PageCase(unittest.TestCase):
         self.page_test('/', b'')
 
     def test_robots_load(self) -> None:
-        self.page_test('/robots.txt', b'')
+        self.page_test('/robots.txt', b'Sitemap: https://')
 
     @patch('builtins.open', side_effect=AssertionError('read from disk'))
     def test_text_files_served_from_memory(self, mock_open: MagicMock) -> None:
-        self.page_test('/robots.txt', b'')
+        self.page_test('/robots.txt', b'User-agent')
         self.page_test('/humans.txt', b'albertyw')
         mock_open.assert_not_called()
 

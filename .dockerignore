@@ -9,8 +9,19 @@
 
 # Build artifacts; static/gen is rebuilt inside the image
 static/gen
+static/gen-js
 __pycache__
 *.egg-info
 node_modules
+
+# Local virtualenv, tool caches, coverage output, and working notes
+env
+.mypy_cache
+.ruff_cache
+.coverage
+.coverage.*
+.coverage_js
+.nyc_output
+claude
 
 logs

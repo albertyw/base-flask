@@ -10,7 +10,7 @@ COPY . /root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Install dependencies and build static files
-RUN npm install --global pnpm@11.17.0
+RUN npm install --global pnpm@12
 RUN pnpm install --prod --frozen-lockfile \
     && pnpm run build:prod
 

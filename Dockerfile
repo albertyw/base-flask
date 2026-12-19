@@ -1,18 +1,23 @@
 FROM node:26-slim AS node
+WORKDIR /root
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Install dependencies from the manifests alone, so that the install is reused
+# until they change.  The build args differ on every deploy, so they come after
+# it for the same reason.
+RUN npm install --global pnpm@12
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# Build static files
 ARG GIT_VERSION="master"
 ENV GIT_VERSION=$GIT_VERSION
 ARG GIT_COMMIT=""
 ENV GIT_COMMIT=$GIT_COMMIT
 ARG GIT_BRANCH="master"
 ENV GIT_BRANCH=$GIT_BRANCH
-WORKDIR /root
 COPY . /root
-SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-
-# Install dependencies and build static files
-RUN npm install --global pnpm@12
-RUN pnpm install --prod --frozen-lockfile \
-    && pnpm run build:prod
+RUN pnpm run build:prod
 
 
 FROM python:3.15-slim-trixie

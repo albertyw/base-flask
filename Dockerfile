@@ -42,14 +42,15 @@ WORKDIR /var/www/app
 # out of the image: they hold server-side secrets, which anyone who can pull
 # the image could otherwise read out of the layer.  bin/deploy.sh bind-mounts
 # .env at run time instead.
+# Dependencies install before the source is copied so that a code change does
+# not reinstall them.  pyproject.toml declares no modules, so the install needs
+# nothing else.
 COPY pyproject.toml ./
+RUN pip install --no-cache-dir -e .
 COPY app ./app
 COPY bin ./bin
 COPY config ./config
 COPY static/img ./static/img
-
-# Set up dependencies
-RUN pip install --no-cache-dir -e .
 COPY --from=node /root/static/gen ./static/gen
 
 # syspath.git_root looks for a .git entry to locate the project root, and the

@@ -22,19 +22,20 @@
     <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon/favicon.ico') }}">
 
     {# Facebook Meta Tags #}
-    <meta property="og:url" content="{# TODO #}">
+    {% set share_image = url_for('static', filename='img/favicon/android-chrome-512x512.png', _external=True) %}
+    <meta property="og:url" content="{{ request.base_url }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{# TODO #}">
-    <meta property="og:description" content="{# TODO #}">
-    <meta property="og:image" content="{# TODO #}/static/img/favicon/android-chrome-512x512.png">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:description" content="{{ self.description() }}">
+    <meta property="og:image" content="{{ share_image }}">
 
     {# Twitter Meta Tags #}
     <meta name="twitter:card" content="summary">
     <meta property="twitter:domain" content="$HOSTNAME">
-    <meta property="twitter:url" content="{# TODO #}">
-    <meta name="twitter:title" content="{# TODO #}">
-    <meta name="twitter:description" content="{# TODO #}">
-    <meta name="twitter:image" content="{# TODO #}/static/img/favicon/android-chrome-512x512.png">
+    <meta property="twitter:url" content="{{ request.base_url }}">
+    <meta name="twitter:title" content="{{ self.title() }}">
+    <meta name="twitter:description" content="{{ self.description() }}">
+    <meta name="twitter:image" content="{{ share_image }}">
 
     {# External Dependencies #}
     <meta name="google-site-verification" content="" />

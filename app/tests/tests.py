@@ -15,6 +15,15 @@ class PageCase(unittest.TestCase):
     def test_index_load(self) -> None:
         self.page_test('/', b'')
 
+    def test_share_meta_tags(self) -> None:
+        self.page_test('/', b'<meta property="og:title" content="TITLE">')
+        self.page_test('/', b'<meta property="og:url" content="http://localhost/">')
+        self.page_test(
+            '/',
+            b'content="http://localhost/static/img/favicon/'
+            b'android-chrome-512x512.png"',
+        )
+
     def test_robots_load(self) -> None:
         self.page_test('/robots.txt', b'Sitemap: https://')
 

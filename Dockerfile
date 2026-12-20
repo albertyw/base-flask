@@ -1,18 +1,23 @@
 FROM node:26-slim AS node
+WORKDIR /root
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Install dependencies from the manifests alone, so that the install is reused
+# until they change.  The build args differ on every deploy, so they come after
+# it for the same reason.
+RUN npm install --global pnpm@12
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# Build static files
 ARG GIT_VERSION="master"
 ENV GIT_VERSION=$GIT_VERSION
 ARG GIT_COMMIT=""
 ENV GIT_COMMIT=$GIT_COMMIT
 ARG GIT_BRANCH="master"
 ENV GIT_BRANCH=$GIT_BRANCH
-WORKDIR /root
 COPY . /root
-SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-
-# Install dependencies and build static files
-RUN npm install --global pnpm@12
-RUN pnpm install --prod --frozen-lockfile \
-    && pnpm run build:prod
+RUN pnpm run build:prod
 
 
 FROM python:3.15-slim-trixie
@@ -42,14 +47,15 @@ WORKDIR /var/www/app
 # out of the image: they hold server-side secrets, which anyone who can pull
 # the image could otherwise read out of the layer.  bin/deploy.sh bind-mounts
 # .env at run time instead.
+# Dependencies install before the source is copied so that a code change does
+# not reinstall them.  pyproject.toml declares no modules, so the install needs
+# nothing else.
 COPY pyproject.toml ./
+RUN pip install --no-cache-dir -e .
 COPY app ./app
 COPY bin ./bin
 COPY config ./config
 COPY static/img ./static/img
-
-# Set up dependencies
-RUN pip install --no-cache-dir -e .
 COPY --from=node /root/static/gen ./static/gen
 
 # syspath.git_root looks for a .git entry to locate the project root, and the
